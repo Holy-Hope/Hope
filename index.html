@@ -1,7 +1,29 @@
-仓库根目录
-├─ index.html
-└─ images
-   ├─ 1.jpg
-   ├─ 2.jpg
-   …
-   └─ 63.jpg
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>随机图</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fff;height:100vh;display:flex;align-items:center;justify-content:center}
+img{max-width:95vw;max-height:95vh;object-fit:contain}
+</style>
+</head>
+<body>
+<img id="pic" alt="">
+<script>
+// 改成你的图片文件名，按顺序放这里，不要带路径
+const list = [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg"
+  // ……一直补到 63 个
+];
+const img = document.getElementById("pic");
+const randomName = list[Math.floor(Math.random() * list.length)];
+img.src = "images/" + randomName;
+</script>
+</body>
+</html>
